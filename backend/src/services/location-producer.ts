@@ -3,7 +3,7 @@ import type { LocationUpdate } from "../types/location.js";
 
 const kafkaProducer = kafkaClient.producer();
 
-export async function connectlocationProducer() {
+export async function connectLocationProducer() {
   await kafkaProducer.connect();
   console.log("kafka producer connected");
 }
@@ -18,4 +18,9 @@ export async function publishLocationUpdate(location: LocationUpdate) {
       },
     ],
   });
+}
+
+export async function disconnectLocationProducer() {
+  await kafkaProducer.disconnect();
+  console.log("kafka producer disconnected");
 }
